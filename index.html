@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1215">
+  <title>Paris Walk · 巴黎街头取景 | Tian BU</title>
+  <meta name="description" content="Tian BU 的一分钟 Blender 建筑短片。第六秒，卢浮宫的玻璃金字塔亮起。从巴黎的入夜时分，走到杜乐丽花园的清晨。">
+  <meta name="author" content="Tian BU">
+  <link rel="canonical" href="https://tian-0818.github.io/paris-walk/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="Tian BU">
+  <meta property="og:title" content="Paris Walk · 巴黎街头取景">
+  <meta property="og:description" content="A one-minute architectural film by Tian BU. From the Louvre at blue hour to the Tuileries Garden at first light.">
+  <meta property="og:url" content="https://tian-0818.github.io/paris-walk/">
+  <meta property="og:image" content="https://tian-0818.github.io/paris-walk/media/poster.jpg">
+  <meta property="og:image:alt" content="Paris Walk. The glass pyramid in the illuminated courtyard of the Louvre.">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/aperture.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/plates/plate-02.webp" as="image" media="(orientation: landscape)" fetchpriority="high">
+  <link rel="preload" href="media/cour.webp" as="image" media="(orientation: portrait)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="shots.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true" width="0" height="0"><defs>
+    <symbol id="i-aperture" viewBox="0 0 256 256"><path d="M201.54,54.46A104,104,0,0,0,54.46,201.54,104,104,0,0,0,201.54,54.46ZM190.23,65.78a88.18,88.18,0,0,1,11,13.48L167.55,119,139.63,40.78A87.34,87.34,0,0,1,190.23,65.78ZM155.59,133l-18.16,21.37-27.59-5L100.41,123l18.16-21.37,27.59,5ZM65.77,65.78a87.34,87.34,0,0,1,56.66-25.59l17.51,49L58.3,74.32A88,88,0,0,1,65.77,65.78ZM46.65,161.54a88.41,88.41,0,0,1,2.53-72.62l51.21,9.35Zm19.12,28.68a88.18,88.18,0,0,1-11-13.48L88.45,137l27.92,78.18A87.34,87.34,0,0,1,65.77,190.22Zm124.46,0a87.34,87.34,0,0,1-56.66,25.59l-17.51-49,81.64,14.91A88,88,0,0,1,190.23,190.22Zm-34.62-32.49,53.74-63.27a88.41,88.41,0,0,1-2.53,72.62Z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 256 256"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 256 256"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+    <symbol id="i-arrows-horizontal" viewBox="0 0 256 256"><path d="M237.66,133.66l-32,32a8,8,0,0,1-11.32-11.32L212.69,136H43.31l18.35,18.34a8,8,0,0,1-11.32,11.32l-32-32a8,8,0,0,1,0-11.32l32-32a8,8,0,0,1,11.32,11.32L43.31,120H212.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,237.66,133.66Z"/></symbol>
+    <symbol id="i-arrows-out" viewBox="0 0 256 256"><path d="M216,48V96a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32ZM208,152a8,8,0,0,0-8,8v28.69l-42.34-42.35a8,8,0,0,0-11.32,11.32L188.69,200H160a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,208,152ZM67.31,56H96a8,8,0,0,0,0-16H48a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31l42.34,42.35a8,8,0,0,0,11.32-11.32Z"/></symbol>
+    <symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+    <symbol id="i-github-logo-fill" viewBox="0 0 256 256"><path d="M216,104v8a56.06,56.06,0,0,1-48.44,55.47A39.8,39.8,0,0,1,176,192v40a8,8,0,0,1-8,8H104a8,8,0,0,1-8-8V216H72a40,40,0,0,1-40-40A24,24,0,0,0,8,152a8,8,0,0,1,0-16,40,40,0,0,1,40,40,24,24,0,0,0,24,24H96v-8a39.8,39.8,0,0,1,8.44-24.53A56.06,56.06,0,0,1,56,112v-8a58.14,58.14,0,0,1,7.69-28.32A59.78,59.78,0,0,1,69.07,28,8,8,0,0,1,76,24a59.75,59.75,0,0,1,48,24h24a59.75,59.75,0,0,1,48-24,8,8,0,0,1,6.93,4,59.74,59.74,0,0,1,5.37,47.68A58,58,0,0,1,216,104Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="i-play-fill" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
+    <symbol id="i-tiktok-logo-fill" viewBox="0 0 256 256"><path d="M232,80v40a8,8,0,0,1-8,8,103.25,103.25,0,0,1-48-11.71V156a76,76,0,0,1-152,0c0-36.9,26.91-69.52,62.6-75.88A8,8,0,0,1,96,88v42.69a8,8,0,0,1-4.57,7.23A20,20,0,1,0,120,156V24a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8,48.05,48.05,0,0,0,48,48A8,8,0,0,1,232,80Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#stills" data-en="Skip to film stills">跳至镜头手记</a>
+  <header id="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#film" aria-label="Tian BU · 返回影片" data-en-label="Tian BU · Film">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-aperture"></use></svg><span>Tian BU</span>
+      </a>
+      <nav id="nav" aria-label="主导航" data-en-label="Main navigation">
+        <a href="#film" data-en="Film" aria-current="location">影片</a>
+        <a href="#stills" data-en="Stills">镜头</a>
+        <a href="#craft" data-en="Process">幕后</a>
+        <a href="#about" data-en="About">关于</a>
+      </nav>
+      <div class="tools">
+        <button id="language" type="button" aria-label="Switch to English" lang="en"><span lang="zh-Hans">中</span><i>/</i><span>EN</span></button>
+        <a class="repo" href="https://github.com/Tian-0818/paris-walk" target="_blank" rel="noopener" aria-label="在 GitHub 上查看作品" data-en-label="View on GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github-logo-fill"></use></svg></a>
+        <button type="button" id="menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航" data-en-label="Open menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-list"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="film" aria-labelledby="title">
+      <div class="backdrop" aria-hidden="true">
+        <picture><source media="(orientation: portrait)" srcset="media/cour.webp"><img class="hero-still active" data-cover="2" src="media/plates/plate-02.webp" alt="" fetchpriority="high" width="2400" height="1005"></picture>
+        <picture><source media="(orientation: portrait)"><img class="hero-still" alt="" width="2400" height="1005"></picture>
+      </div>
+      <div class="intro">
+        <div class="eyebrow"><span data-en="An architectural film">巴黎街头取景</span></div>
+        <h1 id="title" lang="en">Paris <em>Walk</em></h1>
+        <p data-en="From the Louvre at dusk to the Tuileries at dawn.">从卢浮宫的暮色，走到杜乐丽花园的清晨。</p>
+        <button type="button" id="play" class="play">
+          <span class="play-disc"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play-fill"></use></svg></span>
+          <strong data-en="Play film">播放正片</strong><span class="run">01:00</span>
+        </button>
+        <noscript><a href="media/paris-walk.mp4">播放影片 / Play film</a></noscript>
+      </div>
+      <div class="hero-footer">
+        <div class="reel-note" aria-live="polite" aria-atomic="true">
+          <span class="counter"><b id="slide-num">01</b><span class="line"></span><span>04</span></span>
+          <span class="place" lang="fr" id="place">Cour Napoléon</span>
+        </div>
+        <a class="explore" href="#stills" aria-label="浏览镜头手记" data-en-label="Explore the stills"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg></a>
+        <div class="previews" role="group" aria-label="切换封面" data-en-label="Choose a cover still">
+          <button type="button" data-shot="2" aria-pressed="true" aria-label="暮色中的金字塔" data-en-label="Pyramid at dusk"><img src="media/plates/plate-02-sm.webp" alt=""></button>
+          <button type="button" data-shot="4" aria-pressed="false" aria-label="落日与喷泉" data-en-label="Fountain at sunset"><img src="media/plates/plate-04-sm.webp" alt=""></button>
+          <button type="button" data-shot="9" aria-pressed="false" aria-label="螺旋梯" data-en-label="The spiral staircase"><img src="media/plates/plate-09-sm.webp" alt=""></button>
+          <button type="button" data-shot="15" aria-pressed="false" aria-label="八角池晨光" data-en-label="Morning at the octagonal pond"><img src="media/plates/plate-15-sm.webp" alt=""></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter stills" id="stills" aria-labelledby="gallery-title">
+      <div class="section-top">
+        <div>
+          <div class="index" lang="fr">01 <i></i> Photogrammes</div>
+          <h2 id="gallery-title" data-en="Film stills">镜头手记</h2>
+        </div>
+        <div class="switches" id="filters" role="group" aria-label="按场景查看" data-en-label="Choose a collection">
+          <button type="button" data-filter="selection" data-en="Selected" aria-pressed="true">精选</button>
+          <button type="button" data-filter="louvre" data-en="Louvre" aria-pressed="false">卢浮宫</button>
+          <button type="button" data-filter="garden" data-en="Tuileries" aria-pressed="false">杜乐丽花园</button>
+          <button type="button" data-filter="all" aria-pressed="false"><span data-en="All">全部</span><sup>15</sup></button>
+        </div>
+      </div>
+      <div class="plates" id="plates"></div>
+      <noscript><img src="media/louvre.jpg" alt="卢浮宫"><img src="media/tuileries.jpg" alt="杜乐丽花园"></noscript>
+    </section>
+
+    <section class="chapter craft" id="craft" aria-labelledby="craft-title">
+      <div class="section-top">
+        <div>
+          <div class="index" lang="fr">02 <i></i> En coulisses</div>
+          <h2 id="craft-title" data-en="Behind the image">画面背后</h2>
+        </div>
+        <div class="switches" id="studies" role="group" aria-label="选择制作对照" data-en-label="Choose a comparison">
+          <button type="button" data-study="cut" aria-pressed="true" data-en="The cut">视口与成片</button>
+          <button type="button" data-study="sully" aria-pressed="false" data-en="Carved stone">屋脊石雕</button>
+          <button type="button" data-study="bronze" aria-pressed="false" data-en="Bronze">青铜车马</button>
+        </div>
+      </div>
+      <div class="comparison" id="comparison">
+        <img loading="lazy" id="after" width="1920" height="804" src="media/compare/cut-b.webp" alt="同一机位，卢浮宫夜景的第一帧">
+        <img loading="lazy" id="before" width="1920" height="804" src="media/compare/cut-a.webp" alt="Blender 视口中组装好的庭院">
+        <div class="divider" aria-hidden="true"><span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrows-horizontal"></use></svg></span></div>
+        <span class="side side-a" id="label-a">Blender 视口</span>
+        <span class="side side-b" id="label-b">最终渲染</span>
+        <input type="range" min="0" max="100" step="1" value="44" id="split" aria-label="拖动对比两幅画面" data-en-label="Drag to compare the two images">
+      </div>
+      <div class="compare-note">
+        <p id="study-note" aria-live="polite">第 144 帧与第 145 帧。相机留在原位，玻璃亮起来，石板上多了一层倒影。</p>
+        <button type="button" class="inline-play" id="study-play"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play-fill"></use></svg><span data-en="Play this sequence">播放这一段</span></button>
+      </div>
+    </section>
+
+    <section class="chapter about" id="about" aria-labelledby="about-title">
+      <div class="about-photo">
+        <img src="media/plates/plate-14.webp" loading="lazy" width="1920" height="804" alt="圆池里一艘红色风帆的玩具船" data-en-alt="A red toy sailboat on the Grand Bassin Rond">
+      </div>
+      <div class="colophon">
+        <div class="index" lang="fr">03 <i></i> À propos</div>
+        <h2 id="about-title" data-en="About the film">关于影片</h2>
+        <p data-en="A minute in Paris, told through reflections. In the first six seconds, 1,216 objects come together in Blender. Fourteen rendered shots follow the light from the wet paving of the Louvre to the wake of a toy sailboat in the Tuileries.">这部一分钟的短片从倒影里看巴黎。前六秒，1,216 个物体在 Blender 里分组搭建出庭院。接下来的 14 个渲染镜头，追着光从卢浮宫雨后的石板路，走到杜乐丽花园里一只小帆船的尾波。</p>
+        <p data-en="The buildings and ground follow survey data and photographs. The folds in the stone figures, the patina on the bronze and the changing weather were shaped for the camera.">建筑与地形参考测量数据和现场照片。石雕的衣褶、青铜的锈色，以及从暮色到晨光的天气变化，都为镜头重新塑造。</p>
+        <dl>
+          <div><dt data-en="A film by">作品署名</dt><dd>Tian BU</dd></div>
+          <div><dt data-en="Original score">原创配乐</dt><dd lang="fr">Une heure de verre</dd></div>
+          <div><dt data-en="Renderer">渲染</dt><dd>Blender 4.5.3 · Cycles</dd></div>
+          <div><dt data-en="Format">画幅</dt><dd>3840 × 1608 · 24 fps</dd></div>
+        </dl>
+        <div class="downloads">
+          <a href="https://github.com/Tian-0818/paris-walk/releases/download/v1.0.0/ParisWalk_Douyin_4K.mp4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download-simple"></use></svg><span data-en="Download 4K">下载 4K</span><small>579 MB</small></a>
+          <a href="https://github.com/Tian-0818/paris-walk/releases/download/v1.0.0/ParisWalk_Douyin_HD.mp4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download-simple"></use></svg><span data-en="Download HD">下载 HD</span><small>114 MB</small></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="signature"><span>Tian BU</span><span class="account"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tiktok-logo-fill"></use></svg>Wh1sperwander_</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/Tian-0818/paris-walk/blob/main/CREDITS.md" target="_blank" rel="noopener"><span data-en="Credits">素材与鸣谢</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></a>
+      <a href="#film"><span data-en="Back to top">返回顶部</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="shot-title">
+    <div class="modal-top">
+      <span class="reel-title">Paris <em>Walk</em></span>
+      <span id="shot-count"></span>
+      <button class="close" type="button" aria-label="关闭剧照" data-en-label="Close still"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="lightbox">
+      <button type="button" id="prev" class="step" aria-label="上一张" data-en-label="Previous still"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg></button>
+      <div class="photograph"><img id="photo" alt="" width="1920" height="804"></div>
+      <button type="button" id="next" class="step" aria-label="下一张" data-en-label="Next still"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></button>
+    </div>
+    <div class="description">
+      <div aria-live="polite">
+        <h3 id="shot-title"></h3>
+        <p id="shot-info"></p>
+        <p id="shot-prose"></p>
+      </div>
+      <button type="button" class="inline-play" id="play-from"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play-fill"></use></svg><span data-en="Play from here">从这里播放</span></button>
+    </div>
+  </dialog>
+  <dialog id="cinema" aria-label="Paris Walk · 巴黎街头取景">
+    <div class="modal-top">
+      <span class="reel-title">Paris <em>Walk</em></span>
+      <span class="author">Tian BU</span>
+      <button class="close" type="button" aria-label="关闭正片" data-en-label="Close player"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="screen">
+      <video id="movie" controls playsinline preload="none" width="1600" height="670" poster="media/plates/plate-02.webp" aria-label="Paris Walk" src="media/paris-walk.mp4">
+        <a href="https://github.com/Tian-0818/paris-walk/releases/download/v1.0.0/ParisWalk_Douyin_HD.mp4">HD</a>
+      </video>
+      <div class="play-error" role="alert" hidden>
+        <p data-en="The video could not load. Download the film or retry.">影片载入失败，可下载影片或重试。</p>
+        <div><button id="retry" type="button" data-en="Retry">重试</button><a href="https://github.com/Tian-0818/paris-walk/releases/download/v1.0.0/ParisWalk_Douyin_HD.mp4" data-en="Download HD">下载 HD</a></div>
+      </div>
+    </div>
+    <div class="transport">
+      <div class="chapters" role="group" aria-label="跳转到章节" data-en-label="Film chapters">
+        <button type="button" data-time="0"><small>00:00</small><span data-en="Assembly">搭建</span></button>
+        <button type="button" data-time="6"><small>00:06</small><span data-en="Louvre">卢浮宫</span></button>
+        <button type="button" data-time="48"><small>00:48</small><span data-en="Tuileries">杜乐丽花园</span></button>
+      </div>
+      <a class="get4k" href="https://github.com/Tian-0818/paris-walk/releases/download/v1.0.0/ParisWalk_Douyin_4K.mp4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download-simple"></use></svg><span data-en="Download 4K">下载 4K</span></a>
+    </div>
+  </dialog>
+</body>
+</html>
