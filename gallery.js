@@ -41,7 +41,11 @@
       else link.removeAttribute("aria-current");
     });
   }
-  menu.addEventListener("click", () => toggleMenu(!mast.classList.contains("expanded")));
+  menu.addEventListener("click", event => {
+    const open = !mast.classList.contains("expanded");
+    toggleMenu(open);
+    if (open && event.detail === 0) nav[0].focus({preventScroll: true});
+  });
   mast.addEventListener("click", e => { if (e.target.closest("a")) toggleMenu(false); });
   document.addEventListener("click", e => { if (!mast.contains(e.target)) toggleMenu(false); });
   mast.addEventListener("focusout", e => { if (e.relatedTarget && !mast.contains(e.relatedTarget)) toggleMenu(false); });
@@ -152,13 +156,13 @@
       button.className = "plate";
       button.dataset.number = n;
       button.setAttribute("aria-haspopup", "dialog");
-      button.setAttribute("aria-label", t(["查看镜头", "View still"]) + " " + pad(n) + " · " + t(shot.title));
+      button.setAttribute("aria-labelledby", "caption-" + n);
       button.innerHTML = `<span class="crop">
         <img src="${plate(n, true)}" srcset="${plate(n, true)} ${[2,4,9,15].includes(n) ? 1080 : 800}w, ${plate(n)} ${[2,4,9,15].includes(n) ? 2400 : 1920}w"
           sizes="(max-width:680px) 90vw, (max-width:1700px) 56vw, 910px" loading="lazy" decoding="async" width="1920" height="804" alt="">
         <svg class="icon" aria-hidden="true"><use href="#i-arrows-out"></use></svg>
       </span>
-      <span class="caption"><span class="id">${pad(n)}</span><span class="name"></span><time datetime="PT${shot.start}S">${shot.timecode}</time></span>`;
+      <span class="caption" id="caption-${n}"><span class="id">${pad(n)}</span><span class="name"></span><time datetime="PT${shot.start}S">${shot.timecode}</time></span>`;
       button.querySelector(".name").textContent = t(shot.title);
       button.querySelector("img").alt = t(shot.alt);
       button.style.setProperty("--aim", aims[n] || "50%");
@@ -324,7 +328,7 @@
       if (key === "textContent") node.textContent = t(values);
       else node.setAttribute(key, t(values));
     });
-    one("#language").setAttribute("aria-label", t(["Switch to English", "切换至中文"]));
+    one("#language").setAttribute("aria-label", t(["中 / EN · Switch to English", "中 / EN · 切换至中文"]));
     toggleMenu(mast.classList.contains("expanded"));
     showPlates(filter);
     changeStudy(study, false);

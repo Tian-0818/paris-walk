@@ -644,3 +644,17 @@ video { width: 100%; max-height: max(145px, 100dvh - 220px); background: #040506
   .hero-still { object-position: center 6%; }
   :root { --head: min(9vh, 85px); }
 }
+
+/* Keep the titles readable over the sun and the pale stone stairs. */
+.backdrop:has(.active:not([data-cover="2"]))::before {
+  position: absolute; inset: 0; content: ""; z-index: 1;
+  background: linear-gradient(180deg, rgb(5 10 16 / 42%), transparent 25%),
+              linear-gradient(90deg, rgb(5 10 16 / 12%), rgb(5 10 16 / 17%) 34%, transparent 62%);
+  pointer-events: none;
+}
+body:has(.active[data-cover="4"]) #mast:not(.solid) .mast-inner { border-color: transparent; }
+@media (orientation: portrait) {
+  .backdrop:has(.active:not([data-cover="2"]))::before {
+    background: linear-gradient(180deg, rgb(5 10 16 / 40%), transparent 20%);
+  }
+}
